@@ -2,20 +2,12 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Serve play (Chrome)",
+      "name": "Run",
       "type": "chrome",
       "request": "launch",
       "url": "http://127.0.0.1:4720/",
       "webRoot": "${workspaceFolder}",
       "preLaunchTask": "Serve play (http-server)"
-    },
-    {
-      "name": "Publish to Kiwirous",
-      "type": "node",
-      "request": "launch",
-      "program": "${workspaceFolder}/deploy.js",
-      "console": "integratedTerminal",
-      "internalConsoleOptions": "neverOpen"
     }
   ]
 }
