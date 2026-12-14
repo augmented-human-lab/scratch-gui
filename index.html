@@ -65,94 +65,94 @@
         // CONFIGURATIONS_PLACEHOLDER
     </script>
 
-    <style>
-      .kp-about {
-        position: fixed;
-        top: 9px;
-        right: 12px;
-        z-index: 2000;
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      }
-      .kp-about > summary {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 0 12px;
-        height: 30px;
-        border-radius: 4px;
-        background: #ffffff;
-        color: #f85708;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        list-style: none;
-        user-select: none;
-      }
-      .kp-about > summary::-webkit-details-marker { display: none; }
-      .kp-about > summary:hover { background: #fff3ec; }
-      .kp-about > summary svg { transition: transform 120ms ease; }
-      .kp-about[open] > summary svg { transform: rotate(180deg); }
-      .kp-about-panel {
-        position: absolute;
-        top: 38px;
-        right: 0;
-        width: 440px;
-        max-width: calc(100vw - 24px);
-        max-height: calc(100vh - 60px);
-        overflow-y: auto;
-        padding: 20px 22px 22px;
-        border-radius: 10px;
-        background: #ffffff;
-        box-shadow: 0 10px 30px rgba(18, 51, 61, 0.22);
-        color: #3c4356;
-        font-size: 13.5px;
-        line-height: 1.55;
-      }
-      .kp-about-panel h1 {
-        margin: 0 0 10px;
-        color: #12333d;
-        font-size: 19px;
-        line-height: 1.3;
-      }
-      .kp-about-panel h2 {
-        margin: 18px 0 6px;
-        color: #12333d;
-        font-size: 14px;
-      }
-      .kp-about-panel p { margin: 0 0 10px; }
-      .kp-about-panel a { color: #c2460a; }
-      .kp-about-panel a:hover { color: #f85708; }
-    </style>
+    <link rel="stylesheet" href="static/about/kp-about.css">
+    <script src="static/about/kp-about.js" defer></script>
+    <script src="static/about/kp-demos.js" defer></script>
   </head>
   <body>
-  <details class="kp-about">
-    <summary>
-      About Kiwrious Play
-      <svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true" focusable="false"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </summary>
-    <div class="kp-about-panel">
-      <h1>Kiwrious Play: Scratch coding with live sensor data</h1>
-      <p>Kiwrious Play is a free block-coding editor: <a href="https://scratch.mit.edu/">Scratch</a> 3 plus the
-        Kiwrious Scratch extension, whose blocks read a Kiwrious USB sensor while your project is running. Plug the
-        sensor into your computer, drag in the Kiwrious blocks, and sprites can react to light, heat, humidity, air
-        quality or how well something conducts electricity.</p>
+  <!-- About: a button opening a full-screen view with the teaser video and the
+       description (plain HTML in the page, so crawlers still read it) -->
+  <div class="kp-top-actions">
+    <!-- Proxies the editor's own (hidden) Share button: static/about/kp-about.js -->
+    <button id="kp-share-btn" class="kp-about-btn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 21 5a3 3 0 1 0-5.91.7L8.04 9.81A2.99 2.99 0 0 0 3 12a3 3 0 0 0 5.04 2.19l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.08z"/></svg>
+      Share
+    </button>
+    <button id="kp-demos-btn" class="kp-about-btn" type="button" aria-haspopup="dialog"
+            aria-controls="kp-demos" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg>
+      Demos
+    </button>
+    <button id="kp-about-btn" class="kp-about-btn" type="button" aria-haspopup="dialog"
+            aria-controls="kp-about" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg>
+      About
+    </button>
+  </div>
 
-      <h2>The Kiwrious Play block list</h2>
-      <p>Connect, Read Forever, Freeze Reading and Unfreeze Reading; two tests — whether a reading is above or below
-        a number, and whether it is rising or falling; and reporters for Humidity (%), Ambient Temperature (°C),
-        Infrared Temperature (°C), Resistance (Ω), Conductance (µS), Lux, UV, tVOC (ppb) and CO₂eq (ppm).</p>
-
-      <h2>What you need</h2>
-      <p>A Kiwrious sensor and desktop Chrome or Edge 89 or newer. The editor talks to the sensor through the
-        browser's Web Serial API, which Safari, Firefox, phones and tablets do not support. There is nothing to
-        install, no Scratch Link and no account, and projects save to your own computer as .sb3 files.</p>
-
-      <h2>Who made it</h2>
-      <p>Kiwrious Play was built at the <a href="https://ahlab.org/projects/kiwrious/">Augmented Human Lab</a>,
-        University of Auckland, and used in school classes and workshops; the block set and its classroom use are
-        described in papers at ACE 2022 and SIGCSE 2022 and in a 2025 replication study. The sensors themselves are
-        not on sale at the moment — <a href="https://kiwrious.com/">kiwrious.com</a> has the project's status.</p>
+  <!-- Demos: pick a ready-made project; it opens in the editor (static/about/kp-demos.js) -->
+  <dialog id="kp-demos" class="kp-about" aria-labelledby="kp-demos-title">
+    <button class="kp-about__close" type="button" aria-label="Close" title="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+    <div class="kp-demos__body">
+      <header class="kp-demos__head">
+        <h1 id="kp-demos-title">Kiwrious Play demos</h1>
+        <p>Pick a project to open it in the editor, then click the green flag. Opening a demo replaces the
+          project you have open, so save yours first (File &rsaquo; Save to your computer).</p>
+      </header>
+      <p class="kp-demos__status" role="status"></p>
+      <div class="kp-demos__grid"></div>
     </div>
-  </details>
+  </dialog>
+  <dialog id="kp-about" class="kp-about" aria-labelledby="kp-about-title">
+    <button class="kp-about__close" type="button" aria-label="Close" title="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+    <div class="kp-about__body">
+      <div class="kp-about__media">
+        <figure class="kp-teaser" aria-label="Kiwrious Play teaser video">
+          <div class="kp-teaser__frame">
+            <video class="kp-teaser__video" src="static/video/play-teaser.mp4"
+                   poster="static/video/play-teaser-poster.jpg" playsinline preload="none"></video>
+          </div>
+          <div class="kp-teaser__glass" aria-hidden="true"></div>
+          <button class="kp-teaser__play" type="button" aria-label="Play video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="kp-teaser__controls">
+            <button class="kp-teaser__btn" type="button" data-teaser="play" hidden></button>
+            <button class="kp-teaser__btn" type="button" data-teaser="mute"></button>
+            <button class="kp-teaser__btn" type="button" data-teaser="full"></button>
+          </div>
+        </figure>
+        <!-- Credits sit under the video so the text column fits one screen -->
+        <div class="kp-about__credit">
+          <h2>Who made it</h2>
+          <p>Kiwrious Play was built at the <a href="https://ahlab.org/projects/kiwrious/">Augmented Human Lab</a>,
+          University of Auckland, and used in school classes and workshops; the block set and its classroom use are
+          described in papers at ACE 2022 and SIGCSE 2022 and in a 2025 replication study. The sensors themselves are
+          not on sale at the moment — <a href="https://kiwrious.com/">kiwrious.com</a> has the project's status.</p>
+        </div>
+      </div>
+      <div class="kp-about__text">
+        <h1 id="kp-about-title">Kiwrious Play: Scratch coding with live sensor data</h1>
+        <p>Kiwrious Play is a free block-coding editor: <a href="https://scratch.mit.edu/">Scratch</a> 3 plus the
+          Kiwrious Scratch extension, whose blocks read a Kiwrious USB sensor while your project is running. Plug the
+          sensor into your computer, drag in the Kiwrious blocks, and sprites can react to light, heat, humidity, air
+          quality or how well something conducts electricity.</p>
+
+        <h2>The Kiwrious Play block list</h2>
+        <p>Connect, Read Forever, Freeze Reading and Unfreeze Reading; two tests — whether a reading is above or below
+          a number, and whether it is rising or falling; and reporters for Humidity (%), Ambient Temperature (°C),
+          Infrared Temperature (°C), Resistance (Ω), Conductance (µS), Lux, UV, tVOC (ppb) and CO₂eq (ppm).</p>
+
+        <h2>What you need</h2>
+        <p>A Kiwrious sensor and desktop Chrome or Edge 89 or newer. The editor talks to the sensor through the
+          browser's Web Serial API, which Safari, Firefox, phones and tablets do not support. There is nothing to
+          install, no Scratch Link and no account, and projects save to your own computer as .sb3 files.</p>
+      </div>
+    </div>
+  </dialog>
   <script type="text/javascript" src="lib.min.js"></script><script type="text/javascript" src="chunks/gui.js"></script></body>
 </html>
