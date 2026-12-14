@@ -1,16 +1,158 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="google" value="notranslate">
-    <meta http-equiv="origin-trial" content="AigCTQDGDMUykuP40PzaCQhL2WFGfQ5gW7xjyWqhWESGvdfRKje/wc2X1nj6RXvEOQqOvdmHwRM1GAuAJh0ztQAAAABkeyJvcmlnaW4iOiJodHRwczovL3BsYXkua2l3cmlvdXMuY29tOjQ0MyIsImZlYXR1cmUiOiJTZXJpYWwiLCJleHBpcnkiOjE2MTc3NTM1OTksImlzU3ViZG9tYWluIjp0cnVlfQ==">
+    <title>Kiwrious Play — block coding with USB science sensors</title>
+    <meta name="description" content="A free Scratch editor with blocks that read live Kiwrious USB sensors: light, UV, humidity, temperature, air quality, conductance. Chrome or Edge, no install.">
+    <link rel="canonical" href="https://play.kiwrious.com/">
+    <meta name="theme-color" content="#005766">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kiwrious">
+    <meta property="og:title" content="Kiwrious Play — block coding with live sensor data">
+    <meta property="og:description" content="Drag Scratch blocks that read a Kiwrious USB sensor: light, UV, humidity, temperature, air quality and conductance. Runs in Chrome or Edge on desktop.">
+    <meta property="og:url" content="https://play.kiwrious.com/">
+    <meta property="og:image" content="https://play.kiwrious.com/static/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Kiwrious Play block editor, with Kiwrious sensor blocks beside a Scratch stage">
+    <meta property="og:locale" content="en_NZ">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kiwrious Play — block coding with live sensor data">
+    <meta name="twitter:description" content="Drag Scratch blocks that read a Kiwrious USB sensor: light, UV, humidity, temperature, air quality and conductance. Runs in Chrome or Edge on desktop.">
+    <meta name="twitter:image" content="https://play.kiwrious.com/static/og-image.jpg">
+    <meta name="twitter:image:alt" content="The Kiwrious Play block editor, with Kiwrious sensor blocks beside a Scratch stage">
+
     <link rel="shortcut icon" href="static/favicon.ico">
-    <title>Kiwrious Play</title>
+    <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="static/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="static/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Kiwrious Play",
+      "url": "https://play.kiwrious.com/",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Block-based programming editor",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "browserRequirements": "Requires a Chromium browser with the Web Serial API (Chrome or Edge 89+ on desktop). Not supported in Safari or Firefox.",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "description": "A Scratch 3 editor with extra blocks that read live measurements from Kiwrious USB sensors: lux, UV, humidity, ambient and infrared temperature, conductance, resistance, tVOC and CO2eq.",
+      "featureList": [
+        "Connect a Kiwrious sensor over USB with the Web Serial API",
+        "Read Forever block for continuous sensor readings",
+        "Freeze and unfreeze readings",
+        "Compare a sensor value with a number, or test whether it is increasing or decreasing",
+        "Reporter blocks for humidity, ambient temperature, infrared temperature, resistance, conductance, lux, UV, tVOC and CO2eq"
+      ],
+      "isBasedOn": "https://scratch.mit.edu/",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Augmented Human Lab",
+        "url": "https://ahlab.org/projects/kiwrious/"
+      }
+    }
+    </script>
+
     <script>
         // CONFIGURATIONS_PLACEHOLDER
     </script>
+
+    <style>
+      .kp-about {
+        position: fixed;
+        top: 9px;
+        right: 12px;
+        z-index: 2000;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      .kp-about > summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 12px;
+        height: 30px;
+        border-radius: 4px;
+        background: #ffffff;
+        color: #f85708;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+      }
+      .kp-about > summary::-webkit-details-marker { display: none; }
+      .kp-about > summary:hover { background: #fff3ec; }
+      .kp-about > summary svg { transition: transform 120ms ease; }
+      .kp-about[open] > summary svg { transform: rotate(180deg); }
+      .kp-about-panel {
+        position: absolute;
+        top: 38px;
+        right: 0;
+        width: 440px;
+        max-width: calc(100vw - 24px);
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+        padding: 20px 22px 22px;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 10px 30px rgba(18, 51, 61, 0.22);
+        color: #3c4356;
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+      .kp-about-panel h1 {
+        margin: 0 0 10px;
+        color: #12333d;
+        font-size: 19px;
+        line-height: 1.3;
+      }
+      .kp-about-panel h2 {
+        margin: 18px 0 6px;
+        color: #12333d;
+        font-size: 14px;
+      }
+      .kp-about-panel p { margin: 0 0 10px; }
+      .kp-about-panel a { color: #c2460a; }
+      .kp-about-panel a:hover { color: #f85708; }
+    </style>
   </head>
   <body>
+  <details class="kp-about">
+    <summary>
+      About Kiwrious Play
+      <svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true" focusable="false"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </summary>
+    <div class="kp-about-panel">
+      <h1>Kiwrious Play: Scratch coding with live sensor data</h1>
+      <p>Kiwrious Play is a free block-coding editor: <a href="https://scratch.mit.edu/">Scratch</a> 3 plus the
+        Kiwrious Scratch extension, whose blocks read a Kiwrious USB sensor while your project is running. Plug the
+        sensor into your computer, drag in the Kiwrious blocks, and sprites can react to light, heat, humidity, air
+        quality or how well something conducts electricity.</p>
+
+      <h2>The Kiwrious Play block list</h2>
+      <p>Connect, Read Forever, Freeze Reading and Unfreeze Reading; two tests — whether a reading is above or below
+        a number, and whether it is rising or falling; and reporters for Humidity (%), Ambient Temperature (°C),
+        Infrared Temperature (°C), Resistance (Ω), Conductance (µS), Lux, UV, tVOC (ppb) and CO₂eq (ppm).</p>
+
+      <h2>What you need</h2>
+      <p>A Kiwrious sensor and desktop Chrome or Edge 89 or newer. The editor talks to the sensor through the
+        browser's Web Serial API, which Safari, Firefox, phones and tablets do not support. There is nothing to
+        install, no Scratch Link and no account, and projects save to your own computer as .sb3 files.</p>
+
+      <h2>Who made it</h2>
+      <p>Kiwrious Play was built at the <a href="https://ahlab.org/projects/kiwrious/">Augmented Human Lab</a>,
+        University of Auckland, and used in school classes and workshops; the block set and its classroom use are
+        described in papers at ACE 2022 and SIGCSE 2022 and in a 2025 replication study. The sensors themselves are
+        not on sale at the moment — <a href="https://kiwrious.com/">kiwrious.com</a> has the project's status.</p>
+    </div>
+  </details>
   <script type="text/javascript" src="lib.min.js"></script><script type="text/javascript" src="chunks/gui.js"></script></body>
 </html>
