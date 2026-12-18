@@ -17,6 +17,7 @@ const excludeFiles = new Set([
   ".git",
   "node_modules",
   ".vscode",
+  "teaser",
 ]);
 
 try {
